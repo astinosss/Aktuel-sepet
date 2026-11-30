@@ -46,7 +46,7 @@ const PRICE = String.raw`(\d{1,3}(?:[.,]\d{3})*(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?
 // "Ürün: 59,50 TL", "Ürün – 59 TL", "Ürün | 59,00 TL", "Ürün 59,90 ₺"
 const ITEM_RE = new RegExp(String.raw`([^\n|:–—]{3,110}?)\s*(?:[:–—|]|\s-\s|\.{2,})?\s*(?:₺\s*)?` + PRICE + String.raw`\s*(?:TL|₺|tl)(?![a-zçğıöşü])`, 'g');
 
-const JUNK = /(kısaca|bugün|daha (fazla|pahalı|ucuz)|göster|sepete ekle|incele|yaklaşık olarak|fiyat(ı|lar)?$|kampanya|katalo[gğ]|indirim(de|ler)?\b.*\?|^ürün$|^ürünler$|toplam|taksit|kargo|sepete|abone|haber|tıkla|reklam|copyright|tüm hakları|http|www\.|\?$|^ve$|^ile$|^en |başlayan|^\d+$|^[^a-zçğıöşü]*$)/i;
+const JUNK = /(^ev ve yaşam$|kısaca|bugün|daha (fazla|pahalı|ucuz)|göster|sepete ekle|incele|yaklaşık olarak|fiyat(ı|lar)?$|kampanya|katalo[gğ]|indirim(de|ler)?\b.*\?|^ürün$|^ürünler$|toplam|taksit|kargo|sepete|abone|haber|tıkla|reklam|copyright|tüm hakları|http|www\.|\?$|^ve$|^ile$|^en |başlayan|^\d+$|^[^a-zçğıöşü]*$)/i;
 
 export function cleanName(n) {
   return n
@@ -85,7 +85,7 @@ export function extractPriceList(lines) {
 
 // Resmi market sayfaları için: metin parçaları arasında fiyat bloklarını bulur.
 // "9.990," "00" "₺" gibi bölünmüş fiyatları da tanır. Arka arkaya iki fiyat = eski/yeni fiyat.
-export function extractFromSegments(lines, { dateLabel = true } = {}) {
+export function extractFromSegments(lines, { dateLabel = true, pick = 'last' } = {}) {
   const joined = lines.join(' ¦ ');
   const re = /(\d{1,3}(?:\.\d{3})*|\d+)\s*,\s*(?:¦\s*)?(\d{2})\s*(?:¦\s*)?(?:₺|TL)/g;
   const out = [];
@@ -104,7 +104,9 @@ export function extractFromSegments(lines, { dateLabel = true } = {}) {
       if (prev && segs.length <= 2 && price < prev.price) { prev.oldPrice = prev.price; prev.price = price; }
       continue;
     }
-    const name = cleanName(textSegs.slice(-2).join(' '));
+    // BİM: marka + ürün adı önce, açıklama sonra gelir. Diğerleri: ürün adı fiyata en yakın.
+    const chosen = pick === 'first' ? (textSegs[0].length <= 25 && textSegs[1] ? textSegs.slice(0, 2) : textSegs.slice(0, 1)) : textSegs.slice(-2);
+    const name = cleanName(chosen.join(' '));
     if (validItem(name, price)) out.push({ name, price, label });
   }
   return dedupe(out);

@@ -29,10 +29,43 @@ async function get(url) {
   return res.text();
 }
 
+// Haber sitelerinin "son haberler" haritaları (sitemap). Bir kez indirilir, her market için süzülür.
+const SITEMAPS = ['https://www.sabah.com.tr/sitemap/news.xml', 'https://www.yeniasir.com.tr/sitemap/news.xml', 'https://www.haberturk.com/sitemap_google_news.xml'];
+let sitemapCache = null;
+async function sitemapEntries() {
+  if (sitemapCache) return sitemapCache;
+  sitemapCache = [];
+  for (const sm of SITEMAPS) {
+    try {
+      const xml = await get(sm);
+      for (const u of xml.split('<url>').slice(1)) {
+        const loc = decode((u.match(/<loc>([\s\S]*?)<\/loc>/) || [])[1] || '').trim();
+        const title = decode(((u.match(/<news:title>([\s\S]*?)<\/news:title>/) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '')).trim();
+        const date = new Date((u.match(/<news:publication_date>([\s\S]*?)<\/news:publication_date>/) || u.match(/<lastmod>([\s\S]*?)<\/lastmod>/) || [])[1] || 0);
+        if (loc) sitemapCache.push({ link: loc, title, date });
+      }
+      if (process.env.DEBUG) console.log('  sitemap', sm, sitemapCache.length);
+    } catch (e) { console.warn('  sitemap hata', sm, e.message); }
+  }
+  return sitemapCache;
+}
+const ascii = (w) => w.toLocaleLowerCase('tr').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slugHit = (url, words) => words.some((w) => { const s = ascii(w); return s && new RegExp('[/-]' + s + '[-/.]').test(url.toLowerCase()); });
+
 async function newsArticles(market) {
   const found = new Map();
+  // Haber haritalarından adayları ekle
+  for (const e of await sitemapEntries()) {
+    if (Date.now() - e.date > MAX_AGE_DAYS * 864e5) continue;
+    const t = (e.title || '').toLocaleLowerCase('tr');
+    const hit = slugHit(e.link, MARKETS[market].words) || MARKETS[market].words.some((w) => t.includes(w));
+    if (!hit) continue;
+    if (otherMarketMentioned(t, market) || MARKET_LIST.some((m) => m.id !== market && slugHit(e.link, m.words))) continue;
+    if (!/aktuel|katalog|indirim|brosur|afis|firsat/.test(e.link.toLowerCase())) continue;
+    found.set(e.link, e);
+  }
   for (const q of NEWS_QUERIES[market]) {
-    const rss = `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=tr-TR&cc=TR`;
+    const rss = `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=RSS&mkt=tr-TR`;
     try {
       const xml = await get(rss);
       const parts = xml.split('<item>').slice(1);
@@ -76,7 +109,7 @@ async function scrapeMarket(market) {
   };
   for (const url of OFFICIAL[market]) {
     try {
-      const list = extractFromSegments(htmlToLines(await get(url)));
+      const list = extractFromSegments(htmlToLines(await get(url)), { pick: market === 'BIM' ? 'first' : 'last' });
       sources.push({ url, count: list.length, kind: 'resmi' });
       if (list.length >= 3) add(list, url, 'Bu hafta');
     } catch (e) { sources.push({ url, count: 0, error: e.message, kind: 'resmi' }); }
