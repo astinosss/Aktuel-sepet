@@ -35,7 +35,9 @@ async function newsArticles(market) {
     const rss = `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=tr-TR&cc=TR`;
     try {
       const xml = await get(rss);
-      for (const item of xml.split('<item>').slice(1)) {
+      const parts = xml.split('<item>').slice(1);
+      if (process.env.DEBUG) console.log('  rss', q, 'uzunluk', xml.length, 'haber', parts.length, parts.slice(0, 3).map((p) => ((p.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').slice(0, 70) + ' @ ' + ((p.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || '')).join(' || '), xml.slice(0, 120).replace(/\s+/g, ' '));
+      for (const item of parts) {
         const title = decode((item.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '');
         let link = decode((item.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '');
         const u = link.match(/[?&]url=([^&]+)/);
