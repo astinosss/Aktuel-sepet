@@ -9,7 +9,7 @@ export const MARKET_LIST = JSON.parse(fs.readFileSync(new URL('./markets.json', 
 export const MARKETS = Object.fromEntries(MARKET_LIST.map((m) => [m.id, m]));
 export const marketInfo = () => Object.fromEntries(MARKET_LIST.map((m) => [m.id, { name: m.name, color: m.color, type: m.type || 'market' }]));
 
-const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…' };
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…', times: '×', deg: '°', frac12: '½', reg: '®', trade: '™', copy: '©' };
 export function decode(s) {
   return s
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
