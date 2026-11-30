@@ -24,8 +24,6 @@ jobs:
           node-version: 22
       - name: Fiyatları topla
         run: node updater/scrape.mjs --out docs/aktuel.json
-        env:
-          DEBUG: '1'
       - name: Değiştiyse kaydet
         run: |
           git config user.name "fiyat-botu"

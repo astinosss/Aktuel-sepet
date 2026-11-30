@@ -46,7 +46,7 @@ const PRICE = String.raw`(\d{1,3}(?:[.,]\d{3})*(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?
 // "Ürün: 59,50 TL", "Ürün – 59 TL", "Ürün | 59,00 TL", "Ürün 59,90 ₺"
 const ITEM_RE = new RegExp(String.raw`([^\n|:–—]{3,110}?)\s*(?:[:–—|]|\s-\s|\.{2,})?\s*(?:₺\s*)?` + PRICE + String.raw`\s*(?:TL|₺|tl)(?![a-zçğıöşü])`, 'g');
 
-const JUNK = /(^ev ve yaşam$|kısaca|bugün|daha (fazla|pahalı|ucuz)|göster|sepete ekle|incele|yaklaşık olarak|fiyat(ı|lar)?$|kampanya|katalo[gğ]|indirim(de|ler)?\b.*\?|^ürün$|^ürünler$|toplam|taksit|kargo|sepete|abone|haber|tıkla|reklam|copyright|tüm hakları|http|www\.|\?$|^ve$|^ile$|^en |başlayan|^\d+$|^[^a-zçğıöşü]*$)/i;
+const JUNK = /(^paylaş|^anasayfa|kapat$|^ev ve yaşam$|kısaca|bugün|daha (fazla|pahalı|ucuz)|göster|sepete ekle|incele|yaklaşık olarak|fiyat(ı|lar)?$|kampanya|katalo[gğ]|indirim(de|ler)?\b.*\?|^ürün$|^ürünler$|toplam|taksit|kargo|sepete|abone|haber|tıkla|reklam|copyright|tüm hakları|http|www\.|\?$|^ve$|^ile$|^en |başlayan|^\d+$|^[^a-zçğıöşü]*$)/i;
 
 export function cleanName(n) {
   return n
@@ -97,7 +97,8 @@ export function extractFromSegments(lines, { dateLabel = true, pick = 'last' } =
     const price = parsePrice(m[1] + ',' + m[2]);
     const segs = before.split('¦').map((s) => s.trim()).filter(Boolean);
     if (dateLabel) for (const s of segs) if (DATE.test(s)) label = s;
-    const textSegs = segs.filter((s) => !DATE.test(s) && /[a-zçğıöşü]{3}/i.test(s) && !JUNK.test(s) && s.length < 120);
+    const NAV = /^[^\s]+(-[^\s]+)+ ve |\sve (yaşam|aksesuar|kozmetik|bakım|ev)$/i;
+    const textSegs = segs.filter((s) => !DATE.test(s) && !NAV.test(s) && /[a-zçğıöşü]{3}/i.test(s) && !JUNK.test(s) && s.length < 120);
     if (!textSegs.length) {
       // İkinci fiyat (indirimli): bir öncekini güncelle
       const prev = out[out.length - 1];
@@ -125,14 +126,14 @@ function dedupe(list) {
 }
 
 const CATS = [
-  ['Temizlik', /(familia|mop\b|deterjan|yumuşatıcı|çamaşır suyu|kapsül|tablet bulaşık|temizleyici|temizlik|kireç|yağ çözücü|cif|domestos|ace\b|tuvalet kağıdı|kağıt havlu|havlu kağıt|peçete|çöp torba|bez\b|sünger|streç|alüminyum folyo|mendil|sıvı sabun|bulaşık)/i],
-  ['Elektronik', /(cihaz|tv\b|televizyon|qled|led tv|telefon|tablet|kulaklık|hoparlör|speaker|soundbar|yazıcı|şarj|bluetooth|kamera|mouse|klavye|powerbank|matkap|vidalama|epilasyon|tıraş makinesi|saç kurutma|süpürge|(^|\s)ütü\b|airfry|fritöz|blender|mikser|tost makinesi|kettle|su ısıtıcı|çay makinesi|kahve makinesi|espresso|buzdolabı|çamaşır makinesi|bulaşık makinesi|derin dondurucu|fırın|ısıtıcı|nemlendirici|ampul|ankastre|elektrikli)/i],
-  ['Kişisel Bakım', /(şampuan|saç kremi|duş jeli|sabun|deodorant|roll-on|parfüm|krem\b|nemlendirici krem|vaseline|diş macunu|diş fırçası|ped\b|hijyenik|bebek bezi|molfix|prima|tıraş|jilet|kolonya|losyon|makyaj|oje\b|ruj|body mist|tüy dökücü|peeling|yüz temizleme|prezervatif)/i],
+  ['Temizlik', /(familia|mop\b|deterjan|yumuşatıcı|çamaşır suyu|kapsül|tablet bulaşık|temizleyici|temizlik|kireç|yağ çözücü|cif|domestos|ace\b|tuvalet kağıdı|kağıt havlu|havlu kağıt|peçete|çöp torba|(^|\s)bez\b|sünger|streç|alüminyum folyo|mendil|sıvı sabun|bulaşık deterjan|bulaşık sıvı)/i],
+  ['Elektronik', /(motosiklet|moped|bisiklet|scooter|sebil|cihaz|tv\b|televizyon|qled|led tv|telefon|tablet|kulaklık|hoparlör|speaker|soundbar|yazıcı|şarj|bluetooth|kamera|mouse|klavye|powerbank|matkap|vidalama|epilasyon|tıraş makinesi|saç kurutma|süpürge|(^|\s)ütü\b|airfry|fritöz|blender|mikser|tost makinesi|kettle|su ısıtıcı|çay makinesi|kahve makinesi|espresso|buzdolabı|çamaşır makinesi|bulaşık makinesi|derin dondurucu|fırın|ısıtıcı|nemlendirici|ampul|ankastre|elektrikli)/i],
+  ['Kişisel Bakım', /(şampuan|saç kremi|duş jeli|sabun|deodorant|roll-on|parfüm|krem\b|nemlendirici krem|vaseline|diş macunu|diş fırçası|(^|\s)ped\b|hijyenik|bebek bezi|molfix|prima|tıraş|jilet|kolonya|losyon|makyaj|oje\b|ruj|body mist|tüy dökücü|peeling|yüz temizleme|prezervatif)/i],
   ['Giyim & Tekstil', /(çorap|boxer|külot|atlet|tayt|pijama|triko|hırka|kazak|mont|eşofman|terlik|bot\b|ayakkabı|şal|atkı|bere|eldiven|nevresim|çarşaf|yorgan|battaniye|yastık|alez|havlu|halı|paspas|kilim|perde|yumak|örtü)/i],
   ['Oyuncak & Kırtasiye', /(oyuncak|puzzle|bebek\b(?! bezi)|barbie|hot wheels|lego|blok|oyun|kalem|defter|boya kalemi|çizim tableti|domino|satranç|pelüş)/i],
   ['Ev & Mutfak', /(tencere|tava\b|sahan|çaydanlık|demlik|bardak|fincan|kupa\b|tabak|kase\b|kase seti|saklama kab|bıçak|kesim panosu|tepsi|kalıb|sürahi|termos|matara|süzgeç|soyacak|rende|yemek takımı|kavanoz|baharatlık|çatal|servis seti|kek kalıbı)/i],
-  ['Gıda', /(albeni|browni|ek gıda|köfte|süt|yoğurt|ayran|kefir|peynir|kaşar|labne|tereyağı|margarin|yumurta|sucuk|salam|sosis|pastırma|kavurma|döner|tavuk|piliç|kıyma|et\b|dana|kuzu|hindi|balık|somon|ton|ekmek|yufka|milföy|mantı|makarna|pirinç|bulgur|mercimek|nohut|fasulye|barbunya|un\b|şeker|tuz|çay|kahve|salep|kakao|çikolata|gofret|bisküvi|kek|kraker|cips|kuruyemiş|fındık|fıstık|badem|ceviz|üzüm|kayısı|incir|hurma|bal\b|reçel|pekmez|tahin|helva|krem|zeytin|yağ|salça|ketçap|mayonez|sos|turşu|konserve|mısır|meyve suyu|içecek|gazoz|maden suyu|su\b|dondurma|puding|pizza|mama|patates|soğan|domates|limon|mandalina|portakal|elma|armut|muz|gevrek|granola|yulaf|baharat|sirke|nar ekşisi|lokum|şekerleme|noodle|çorba|vanilin|kabartma)/i],
-  ['Ev & Mutfak', /(dolap|raf\b|kitaplık|ayakkabılık|koltuk|sandalye|masa\b|sepet|organizer|askı|çerçeve|vazo|mum\b|yatak|baza|ağac|süs|ışık\b|led\b|valiz|ütü masası|kurutmalık|duş başlığı|batarya|banyo seti)/i],
+  ['Gıda', /(albeni|browni|ek gıda|köfte|süt|yoğurt|ayran|kefir|peynir|kaşar|labne|tereyağı|margarin|yumurta|sucuk|salam|sosis|pastırma|kavurma|döner|tavuk|piliç|kıyma|(^|\s)et\b|dana|kuzu|hindi|balık|somon|ton|ekmek|yufka|milföy|mantı|makarna|pirinç|bulgur|mercimek|nohut|fasulye|barbunya|(^|\s)unu?\b|şeker|tuz|çay|kahve|salep|kakao|çikolata|gofret|bisküvi|kek|kraker|cips|kuruyemiş|fındık|fıstık|badem|ceviz|üzüm|kayısı|incir|hurma|(^|\s)bal\b|reçel|pekmez|tahin|helva|krem|zeytin|yağ|salça|ketçap|mayonez|sos|turşu|konserve|mısır|meyve suyu|içecek|gazoz|maden suyu|(^|\s)su\b|dondurma|puding|pizza|mama|patates|soğan|domates|limon|mandalina|portakal|elma|armut|muz|gevrek|granola|yulaf|baharat|sirke|nar ekşisi|lokum|şekerleme|noodle|çorba|vanilin|kabartma)/i],
+  ['Ev & Mutfak', /(dolap|raf\b|kitaplık|ayakkabılık|koltuk|sandalye|masa\b|sepet|organizer|askı|çerçeve|vazo|(^|\s)mum\b|yatak|baza|ağac|süs|ışık\b|led\b|valiz|ütü masası|kurutmalık|duş başlığı|batarya|banyo seti)/i],
 ];
 export function categorize(name) {
   const n = name.toLocaleLowerCase('tr');
