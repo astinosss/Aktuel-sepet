@@ -49,7 +49,7 @@ const ITEM_RE = new RegExp(String.raw`([^\n|:–—]{3,110}?)\s*(?:[:–—|]|\s
 const JUNK = /(^paylaş|^anasayfa|kapat$|^ev ve yaşam$|kısaca|bugün|daha (fazla|pahalı|ucuz)|göster|sepete ekle|incele|yaklaşık olarak|fiyat(ı|lar)?$|kampanya|katalo[gğ]|indirim(de|ler)?\b.*\?|^ürün$|^ürünler$|toplam|taksit|kargo|sepete|abone|haber|tıkla|reklam|copyright|tüm hakları|http|www\.|\?$|^ve$|^ile$|^en |başlayan|^\d+$|^[^a-zçğıöşü]*$)/i;
 
 export function cleanName(n) {
-  return n
+  return decode(n)
     .replace(/^(aktüel ürün|ürün|ürün adı)\s*:\s*/i, '')
     .replace(/^[\s\-–—•*·|,.;:]+|[\s\-–—•*·|,.;:]+$/g, '')
     .replace(/\s{2,}/g, ' ')
