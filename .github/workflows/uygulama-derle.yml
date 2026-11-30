@@ -1,0 +1,60 @@
+name: Uygulamayı derle
+# Google Play için imzalı .aab ve telefona kurmak için .apk üretir.
+# İmza anahtarı (secrets) yoksa test amaçlı debug .apk üretir.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEY: ${{ secrets.KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Veri adresini bu depoya ayarla
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          sed -i "s#__OWNER__#${OWNER}#; s#__REPO__#${REPO}#" app/src/main/assets/www/config.js
+          cat app/src/main/assets/www/config.js
+          # Uygulamanın içine en güncel fiyatları da göm (ilk açılış internetsiz olsa bile dolu gelsin)
+          if [ -s docs/aktuel.json ]; then { printf 'window.SEED='; cat docs/aktuel.json; printf ';\n'; } > app/src/main/assets/www/seed.js; fi
+
+      - name: İmza anahtarını hazırla
+        if: env.HAS_KEY == 'true'
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+
+      - name: Derle (imzalı AAB + APK)
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew --no-daemon bundleRelease assembleRelease
+
+      - name: Derle (test APK, imzasız sürüm)
+        if: env.HAS_KEY != 'true'
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aktuel-sepet-${{ github.run_number }}
+          path: |
+            app/build/outputs/bundle/release/*.aab
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

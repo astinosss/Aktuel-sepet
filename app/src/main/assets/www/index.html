@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Aktüel Sepet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="var(--ink)"/><path d="M10 14h3l3 12h11l3-9H15" fill="none" stroke="var(--sun)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="30" r="2" fill="var(--sun)"/><circle cx="26" cy="30" r="2" fill="var(--sun)"/></svg>
+    <div>
+      <h1>Aktüel Sepet</h1>
+      <p id="updated" class="muted">Fiyatlar yükleniyor…</p>
+    </div>
+  </div>
+  <button id="refresh" class="icon-btn" aria-label="Fiyatları yenile">
+    <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<main>
+  <section id="view-products" class="view">
+    <div class="filters">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Ürün ara: yağ, peynir, deterjan…" autocomplete="off"></label>
+      <div id="marketChips" class="chips"></div>
+      <div class="row">
+        <div id="catChips" class="chips scroll"></div>
+        <select id="sort" aria-label="Sırala">
+          <option value="rel">Öne çıkan</option>
+          <option value="asc">En ucuz</option>
+          <option value="desc">En pahalı</option>
+          <option value="name">A → Z</option>
+        </select>
+      </div>
+    </div>
+    <p id="count" class="muted small pad"></p>
+    <ul id="list" class="list"></ul>
+    <button id="more" class="ghost wide" hidden>Daha fazla göster</button>
+  </section>
+
+  <section id="view-basket" class="view" hidden>
+    <div class="budget">
+      <div class="budget-head">
+        <div>
+          <p class="muted small">Sepet toplamı</p>
+          <p id="total" class="big">0 ₺</p>
+        </div>
+        <label class="budget-in">
+          <span class="muted small">Bütçem</span>
+          <input id="budget" type="number" inputmode="decimal" min="0" step="50" placeholder="Örn. 2000">
+        </label>
+      </div>
+      <div class="meter"><i id="meterFill"></i></div>
+      <p id="remain" class="remain"></p>
+      <div id="perMarket" class="per-market"></div>
+    </div>
+    <div class="actions">
+      <button id="addCustom" class="ghost">+ Elle ürün ekle</button>
+      <button id="share" class="primary">Listeyi paylaş</button>
+    </div>
+    <div id="basket"></div>
+    <button id="clear" class="danger-link" hidden>Sepeti temizle</button>
+  </section>
+</main>
+
+<div id="mini" class="mini" hidden>
+  <span id="miniText"></span>
+  <button id="miniGo">Sepete git</button>
+</div>
+
+<nav class="tabs">
+  <button data-tab="products" class="on">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Aktüeller</button>
+  <button data-tab="basket">
+    <svg viewBox="0 0 24 24"><path d="M3 5h2.5l2.5 10h10l2.5-7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>Sepetim <b id="badge" hidden>0</b></button>
+  <button data-tab="about">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Bilgi</button>
+</nav>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" id="sheetCard"></div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

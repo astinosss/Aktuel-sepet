@@ -1,0 +1,37 @@
+name: İmza anahtarı oluştur (bir kez)
+# Google Play'e yükleme anahtarı üretir. Çıkan dosyayı indirip SAKLAYIN ve
+# içindeki değerleri Settings > Secrets and variables > Actions'a ekleyin. Sonra bu dosyayı silebilirsiniz.
+on:
+  workflow_dispatch:
+    inputs:
+      password:
+        description: 'Anahtar şifresi (en az 8 karakter, unutmayın)'
+        required: true
+      name:
+        description: 'Adınız soyadınız (sertifikada görünür)'
+        required: true
+
+jobs:
+  keystore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Anahtar üret
+        env:
+          PW: ${{ github.event.inputs.password }}
+          CN: ${{ github.event.inputs.name }}
+        run: |
+          echo "::add-mask::$PW"
+          keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PW" -keypass "$PW" -dname "CN=$CN, C=TR"
+          mkdir out && cp upload.jks out/
+          base64 -w0 upload.jks > out/KEYSTORE_BASE64.txt
+          printf 'GitHub Secrets:\nKEYSTORE_BASE64 = KEYSTORE_BASE64.txt dosyasının içeriği\nKEYSTORE_PASSWORD = girdiğiniz şifre\nKEY_ALIAS = upload\nKEY_PASSWORD = girdiğiniz şifre\n' > out/OKU-BENI.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imza-anahtari-INDIR-VE-SAKLA
+          path: out/
+          retention-days: 1

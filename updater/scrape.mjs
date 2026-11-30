@@ -1,0 +1,124 @@
+// Aktüel ürün fiyatlarını toplar ve docs/aktuel.json dosyasını günceller.
+// Kullanım: node updater/scrape.mjs [--out docs/aktuel.json]
+// Kaynak sırası: 1) marketin kendi web sayfası  2) son 8 günün haber/katalog yazıları
+// Bir market için yeterli ürün bulunamazsa önceki verisi korunur (uygulama boş kalmaz).
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { MARKETS, MARKET_LIST, marketInfo, htmlToLines, extractPriceList, extractFromSegments, categorize, idFor, norm, decode } from './lib.mjs';
+
+const OUT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'docs/aktuel.json';
+const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36 AktuelSepetBot/1.0';
+const MIN_ITEMS = 8;          // bir market için kabul edilecek en az ürün
+const MAX_AGE_DAYS = 8;       // haber yazısı en fazla kaç günlük olabilir
+const KEEP_OLD_DAYS = 10;     // yenisi bulunamazsa eski veri kaç gün tutulur
+
+const OFFICIAL = Object.fromEntries(MARKET_LIST.map((m) => [m.id, m.official || []]));
+const NEWS_QUERIES = Object.fromEntries(MARKET_LIST.map((m) => [m.id, m.queries || [m.name + ' aktüel katalog fiyat listesi']]));
+// Başlık başka bir marketi de anıyorsa (ör. "BİM, A101, ŞOK karşılaştırma") o yazı atlanır; ürünler yanlış markete yazılmasın.
+const otherMarketMentioned = (t, id) => MARKET_LIST.some((m) => m.id !== id && m.words.some((w) => t.includes(w)));
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(url) {
+  const res = await fetch(url, {
+    headers: { 'user-agent': UA, 'accept-language': 'tr-TR,tr;q=0.9', accept: 'text/html,application/xhtml+xml,application/rss+xml,*/*' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(25000),
+  });
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  return res.text();
+}
+
+async function newsArticles(market) {
+  const found = new Map();
+  for (const q of NEWS_QUERIES[market]) {
+    const rss = `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=tr-TR&cc=TR`;
+    try {
+      const xml = await get(rss);
+      for (const item of xml.split('<item>').slice(1)) {
+        const title = decode((item.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '');
+        let link = decode((item.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '');
+        const u = link.match(/[?&]url=([^&]+)/);
+        if (u) link = decodeURIComponent(u[1]);
+        const date = new Date((item.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || 0);
+        const t = title.toLocaleLowerCase('tr');
+        if (!MARKETS[market].words.some((w) => t.includes(w))) continue;
+        if (otherMarketMentioned(t, market)) continue;
+        if (Date.now() - date > MAX_AGE_DAYS * 864e5) continue;
+        if (!found.has(link)) found.set(link, { link, title, date });
+      }
+    } catch (e) { console.warn('  rss hata', market, e.message); }
+    await sleep(800);
+  }
+  return [...found.values()].sort((a, b) => b.date - a.date).slice(0, 5);
+}
+
+function labelFromTitle(title) {
+  const m = title.match(/(\d{1,2}(?:\s*[-–]\s*\d{1,2})?\s+(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)(?:\s*[-–]\s*\d{1,2}\s+(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık))?)/i);
+  return m ? m[1].replace(/\s+/g, ' ') : '';
+}
+
+async function scrapeMarket(market) {
+  const items = new Map();
+  const sources = [];
+  const add = (list, src, label) => {
+    for (const it of list) {
+      const k = norm(it.name);
+      if (items.has(k)) continue;
+      items.set(k, {
+        id: idFor(market, it.name), market, name: it.name, price: it.price,
+        ...(it.oldPrice ? { oldPrice: it.oldPrice } : {}),
+        label: it.label || label || '', category: categorize(it.name), source: src,
+      });
+    }
+  };
+  for (const url of OFFICIAL[market]) {
+    try {
+      const list = extractFromSegments(htmlToLines(await get(url)));
+      sources.push({ url, count: list.length, kind: 'resmi' });
+      if (list.length >= 3) add(list, url, 'Bu hafta');
+    } catch (e) { sources.push({ url, count: 0, error: e.message, kind: 'resmi' }); }
+    await sleep(1000);
+  }
+  if (items.size < 40) {
+    for (const a of await newsArticles(market)) {
+      try {
+        const list = extractPriceList(htmlToLines(await get(a.link)));
+        sources.push({ url: a.link, title: a.title, count: list.length, kind: 'haber' });
+        if (list.length >= 5) add(list, a.link, labelFromTitle(a.title));
+      } catch (e) { sources.push({ url: a.link, count: 0, error: e.message, kind: 'haber' }); }
+      await sleep(1000);
+      if (items.size >= 250) break;
+    }
+  }
+  return { items: [...items.values()], sources };
+}
+
+async function main() {
+  let prev = { items: [], markets: {} };
+  try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
+  const now = new Date().toISOString();
+  const result = { updatedAt: now, marketInfo: marketInfo(), markets: {}, items: [] };
+  for (const m of Object.keys(MARKETS)) {
+    console.log('→', MARKETS[m].name);
+    let r = { items: [], sources: [] };
+    try { r = await scrapeMarket(m); } catch (e) { console.warn('  hata', e.message); }
+    const old = prev.items.filter((i) => i.market === m);
+    const oldAt = prev.markets?.[m]?.updatedAt;
+    if (r.items.length >= MIN_ITEMS) {
+      result.items.push(...r.items);
+      result.markets[m] = { updatedAt: now, count: r.items.length, stale: false, sources: r.sources };
+    } else if (old.length && oldAt && Date.now() - new Date(oldAt) < KEEP_OLD_DAYS * 864e5) {
+      result.items.push(...old);
+      result.markets[m] = { ...prev.markets[m], stale: true, lastTry: now, sources: r.sources };
+    } else {
+      result.markets[m] = { updatedAt: oldAt || null, count: 0, stale: true, lastTry: now, sources: r.sources };
+    }
+    console.log(`  ${result.markets[m].count ?? 0} ürün${result.markets[m].stale ? ' (eski veri)' : ''}`);
+  }
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(result, null, 0));
+  console.log('Yazıldı:', OUT, result.items.length, 'ürün');
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

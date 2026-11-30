@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+// İmza bilgileri: önce ortam değişkenleri (GitHub Actions), yoksa keystore.properties (bilgisayarda)
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+def sv = { String env, String prop -> System.getenv(env) ?: ksProps.getProperty(prop) }
+def storePath = sv('KEYSTORE_FILE', 'storeFile')
+
+android {
+    namespace 'com.aktuelsepet.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.aktuelsepet.app'   // Play'e yüklemeden önce kendinize göre değiştirin (bir kez yüklenince değişmez)
+        minSdk 26
+        targetSdk 36
+        versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (storePath) {
+                storeFile file(storePath)
+                storePassword sv('KEYSTORE_PASSWORD', 'storePassword')
+                keyAlias sv('KEY_ALIAS', 'keyAlias')
+                keyPassword sv('KEY_PASSWORD', 'keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (storePath) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

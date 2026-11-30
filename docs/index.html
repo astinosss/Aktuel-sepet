@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aktüel Sepet</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px;color:#151515}header{background:#FFC531;border-radius:20px;padding:24px}h1{margin:0;font-size:34px}a{color:#151515;font-weight:700}</style></head>
+<body><header><h1>Aktüel Sepet</h1><p>BİM, A101, ŞOK, Tarım Kredi, Migros ve daha birçok marketin aktüel ürünleri tek listede. Evden çıkmadan sepetini ve bütçeni planla.</p></header>
+<p id="info">Fiyat listesi yükleniyor…</p>
+<p><a href="aktuel.json">Fiyat listesi (JSON)</a> · <a href="gizlilik.html">Gizlilik politikası</a></p>
+<script>fetch('aktuel.json').then(r=>r.json()).then(d=>{document.getElementById('info').textContent='Son güncelleme: '+new Date(d.updatedAt).toLocaleString('tr-TR')+' · '+d.items.length+' ürün'}).catch(()=>{})</script>
+</body></html>

@@ -1,0 +1,151 @@
+# market|etiket|ürün|fiyat   (30 Kasım 2026 itibarıyla katalog haberlerinden derlendi)
+BIM|24 Kasım Salı|Emek Ayçiçek Yağı 5 L|425
+BIM|24 Kasım Salı|İçim %0,5 Yağlı Süt 1 L|42,50
+BIM|24 Kasım Salı|Hastavuk Piliç Döner 1000 g|245
+BIM|24 Kasım Salı|Beşler Dilimli Piliç Sucuk 500 g|139
+BIM|24 Kasım Salı|Aytaç Tavuk Dürüm Tantuni 165 g|59
+BIM|24 Kasım Salı|Emin Dana Macar Salam 150 g|79
+BIM|24 Kasım Salı|Cumhuriyet Dana Kangal Sucuk 300 g|339
+BIM|24 Kasım Salı|Polonez Hindi Salam 2x90 g|49,50
+BIM|24 Kasım Salı|Altınkılıç Çilekli Kefir 1 L|119
+BIM|24 Kasım Salı|Yörükoğlu Süt 180 ml|14
+BIM|24 Kasım Salı|Yörükoğlu Kakaolu Süt 180 ml|14
+BIM|24 Kasım Salı|Otat Yarım Yağlı Tost Peyniri 1500 g|399
+BIM|24 Kasım Salı|Pınar Labne 3x180 g|209
+BIM|24 Kasım Salı|Yörsan Tam Yağlı Süzme Peynir 2x250 g|159
+BIM|24 Kasım Salı|Peysan Tam Yağlı Edirne Beyaz Peyniri 425 g|249
+BIM|24 Kasım Salı|Teksüt Tam Yağlı Taze Kaşar Peyniri 1000 g|439
+BIM|24 Kasım Salı|Yörükoğlu %0,6 Yağlı Yoğurt 5000 g|239
+BIM|24 Kasım Salı|Dost Ballı Sürülebilir Krema 200 g|99
+BIM|24 Kasım Salı|Yedigün Portakal Gazlı İçecek 4x1 L|179
+BIM|24 Kasım Salı|Kızılay Maden Suyu 12x200 ml|99
+BIM|24 Kasım Salı|Dimes %100 Meyve Suyu 27x200 ml|350
+BIM|24 Kasım Salı|Cafe Crown Salep / Sıcak Çikolata 400 g|149
+BIM|24 Kasım Salı|Ülker Albeni 4x40 g|63
+BIM|24 Kasım Salı|Haribo Softbons Yumuşak Şeker 325 g|109
+BIM|24 Kasım Salı|Paw Patrol Şampuan Duş Jeli 750 ml|99
+BIM|24 Kasım Salı|Paw Patrol Islak Mendil 20'li|25
+BIM|27 Kasım Cuma|Chef's Çelik Sahan Set|1550
+BIM|27 Kasım Cuma|Chef's Karnıyarık Tencere 26 cm|1150
+BIM|27 Kasım Cuma|Çiğ Köfte Tepsisi 38 cm|249
+BIM|27 Kasım Cuma|Okyanus Home Saklama Kabı 4,5 L|119
+BIM|27 Kasım Cuma|Renkli Saklama Kabı Seti 7'li|169
+BIM|27 Kasım Cuma|Zenker Kelepçeli Kek Kalıbı 26 cm|379
+BIM|27 Kasım Cuma|Lav Eda Çay Bardağı 6'lı|149
+BIM|27 Kasım Cuma|Favori Batik Yumak 3'lü|159
+BIM|27 Kasım Cuma|Dagi Çift Kişilik Lastikli Penye Çarşaf|395
+BIM|27 Kasım Cuma|Casilli Kadın Termal Tayt|259
+BIM|29 Kasım Pazar|32 İnç Uydu Alıcılı HD Televizyon|6500
+BIM|29 Kasım Pazar|Darbeli Matkap|1690
+BIM|29 Kasım Pazar|Tüy Toplama Cihazı|299
+BIM|29 Kasım Pazar|Bamboo Plus Bonel Yaylı Tek Kişilik Yatak|3250
+A101|28 Kasım|Çaykur Rize Turist Çayı 1 kg|359
+A101|28 Kasım|Yudum Ayçiçek Yağı 1,25 L|159
+A101|28 Kasım|Ovadan Osmancık Pirinç 1 kg|69,50
+A101|28 Kasım|Yöremce Yerli Kırmızı Mercimek 1 kg|79,50
+A101|28 Kasım|Toz Şeker 1 kg|59
+A101|28 Kasım|Seyidoğlu Tahin 1 kg / Üzüm Pekmezi 1300 g|225
+A101|28 Kasım|Anavarza Çiçek Balı 450 g|269
+A101|28 Kasım|Marmarabirlik Kuru Sele Siyah Zeytin 800 g|199
+A101|28 Kasım|Torku Kakaolu Helva 500 g|115
+A101|28 Kasım|Luppo Sandviç Kek 24x25 g|180
+A101|28 Kasım|Ülker Çizi Peynirli Kraker 4x70 g|50
+A101|28 Kasım|Calvé Ketçap 610 g|84,50
+A101|28 Kasım|Tarabya Tam Yağlı Taze Kaşar 1 kg|399
+A101|28 Kasım|Tarabya Tam Yağlı Eritme Peyniri 500 g|209
+A101|28 Kasım|Birşah Yarım Yağlı Yoğurt 2 kg|105
+A101|28 Kasım|Namet Dana Mangal Sucuk 350 g|279
+A101|28 Kasım|Pınar Lezzet Keyfi Hindi Salam 500 g|102,50
+A101|28 Kasım|Kaşıkla Dana Etli Kayseri Mantı 500 g|129,50
+A101|28 Kasım|Indomie Gurme Noodle 5x80 g|80
+A101|28 Kasım|Torku Banada Kakaolu Fındık Kreması 875 g|199
+A101|28 Kasım|Tursil Sıvı Çamaşır Deterjanı 2145 ml|189,50
+A101|28 Kasım|Bingo Soft Yumuşatıcı 5 L|210
+A101|28 Kasım|Bingo Pro Max Bulaşık Makinesi Kapsülü 32'li|229,50
+A101|28 Kasım|Cif Sprey Temizleyici 1 L|109
+A101|28 Kasım|Duru Nem Bombası Şampuan 900 ml|149,50
+A101|28 Kasım|Dalin Bebek Şampuanı 700 ml|179,50
+A101|28 Kasım|Dr. Oetker Kakaolu Puding 196 g|47,50
+A101|28 Kasım|Algida Keyif Dondurma 1400 ml|140
+A101|26 Kasım|Tam Yağlı Homojenize Yoğurt 3 kg|179,50
+A101|26 Kasım|Domates Salçası 1650 g|195
+A101|26 Kasım|Üçgen Yufka|50
+A101|26 Kasım|Pirinç Süzgeci|39,50
+A101|3 Aralık (yakında)|Eti Burçak Kurabi Bisküvi 198 g|72,50
+A101|3 Aralık (yakında)|18 Parça Porselen Yemek Takımı|2299
+A101|3 Aralık (yakında)|Yılbaşı Ağacı 150 cm|1199
+A101|3 Aralık (yakında)|Patlamış Mısır Makinesi|1399
+SOK|25 Kas – 1 Ara|Mis Yarım Yağlı Tost Peyniri 1 kg|329
+SOK|25 Kas – 1 Ara|Karmen Krokantlı Fındık Kreması 500 g|149
+SOK|25 Kas – 1 Ara|Akpınar Tam Yağlı Beyaz Peynir 500 g|279
+SOK|25 Kas – 1 Ara|Superfresh Milföy 1 kg|159
+SOK|25 Kas – 1 Ara|Anavarza Süzme Çiçek Balı 450 g|269
+SOK|25 Kas – 1 Ara|Çaykur Tiryaki Çayı 1 kg|349
+SOK|25 Kas – 1 Ara|Ülker Dolu Dolu Sütlü Çikolata 80 g|99
+SOK|25 Kas – 1 Ara|Eti Browni Gold Mini 180 g|69,95
+SOK|25 Kas – 1 Ara|Ülker Haylayf Bisküvi 3x84 g|54,95
+SOK|25 Kas – 1 Ara|Beypazarı Portakal 6x200 ml|89,90
+SOK|25 Kas – 1 Ara|Lays Patates Cipsi 125 g|52,50
+SOK|25 Kas – 1 Ara|Sancak Proteinli Bergama Tulum Peyniri 400 g|269
+SOK|25 Kas – 1 Ara|Hero Baby Organik Ek Gıda 120 g|69
+SOK|25 Kas – 1 Ara|Bebelac Devam Sütü 400 g|359
+SOK|25 Kas – 1 Ara|Fairy Platinum Bulaşık Makinesi Kapsülü 30'lu|299
+SOK|25 Kas – 1 Ara|The Ceel Biberiye Şampuanı 400 ml|159
+SOK|25 Kas – 1 Ara|Duru Fresh Duş Sabunu 4x150 g|129
+SOK|25 Kas – 1 Ara|Duru Granül Matik Sabun|279
+SOK|25 Kas – 1 Ara|Axe Duş Jeli 300 ml|139
+SOK|25 Kas – 1 Ara|Ebru Limon Kolonyası 1 L|179
+SOK|25 Kas – 1 Ara|Fanlı Isıtıcı|799
+SOK|25 Kas – 1 Ara|Hava Nemlendirici|299
+SOK|25 Kas – 1 Ara|Simfer Airfry Silent Pro 5,5 L|3349
+SOK|25 Kas – 1 Ara|Granit Sahan ve Tava Seti|1390
+SOK|25 Kas – 1 Ara|Motto 6'lı Kase Seti|250
+SOK|25 Kas – 1 Ara|Felix Kuru Kedi Maması 400 g|87,50
+SOK|2–8 Ara (yakında)|Salatalık / Karışık Turşu 3 kg|175
+SOK|2–8 Ara (yakında)|Üzüm Pekmezi 700 g|199
+SOK|2–8 Ara (yakında)|Tahin|169
+SOK|2–8 Ara (yakında)|Aile Boyu Çiğ Köfte 1000 g|119
+SOK|2–8 Ara (yakında)|Filtre Kahve 230 g|230
+SOK|2–8 Ara (yakında)|Bisküvi 300 g|99
+SOK|2–8 Ara (yakında)|Spray Mop 600 ml|450
+SOK|2–8 Ara (yakında)|Çift Kişilik Pamuklu Battaniye|279
+SOK|2–8 Ara (yakında)|Kadın Pelüş Terlik|189
+TK|24–30 Kasım|TK Anadolu Ayçiçek Yağı|209
+TK|24–30 Kasım|Tarım Kredi Yağlı Sade Süt|12,90
+TK|24–30 Kasım|Tarım Kredi Çilek Aromalı Süt|14,50
+TK|24–30 Kasım|TK Süzme Peynir|109
+TK|24–30 Kasım|TK Taze Kaşar Yuvarlak|469
+TK|24–30 Kasım|TK Eski Kaşar Peyniri|199
+TK|24–30 Kasım|TK Türk Kahvesi|99
+TK|24–30 Kasım|TK Sade Mısır Gevreği|41,90
+TK|24–30 Kasım|TK Kuru Kayısı|125
+TK|24–30 Kasım|TK Extra Geleneksel İncir Reçeli|54,50
+TK|24–30 Kasım|TK Dut Pekmezi|89,90
+TK|24–30 Kasım|Tarım Kredi Tahin|109,90
+TK|24–30 Kasım|Tarım Kredi Süzme Çiçek Balı|329
+TK|24–30 Kasım|Tarım Kredi Kakaolu Fındık Kreması|69,90
+TK|24–30 Kasım|TK Fındık Ezmesi|164,90
+TK|24–30 Kasım|TKBF Ceviz İçi|94,90
+TK|24–30 Kasım|TK Dana Dilimli Donuk Kavurma|349
+TK|24–30 Kasım|Balık Ye Somon Fileto|309
+TK|24–30 Kasım|Tukaş Mısır Konserve|40
+TK|24–30 Kasım|Tukaş Mayonez|62
+TK|24–30 Kasım|Sütaş Kaf Kefir Orman Meyveli|29,90
+TK|24–30 Kasım|Armut Santa Maria (kg)|49,90
+TK|24–30 Kasım|Torku Sade Kremalı Bisküvi 4'lü|48,90
+TK|24–30 Kasım|Superfresh Milföy Hamuru|154
+TK|24–30 Kasım|Cif Krem Amonyaklı 1500 ml|179
+TK|24–30 Kasım|Mr. Oxy Konsantre Yumuşatıcı|95
+TK|24–30 Kasım|Familia Tuvalet Kağıdı|349
+TK|24–30 Kasım|Familia Havlu 16'lı|209,90
+TK|24–30 Kasım|Molfix 3D Junior Bebek Bezi 48'li|309
+TK|24–30 Kasım|Asperox Bulaşık Makinesi Deterjanı|189,90
+TK|24–30 Kasım|Peros Yumuşatıcı|119,90
+TK|24–30 Kasım|Elidor Şampuan|219
+TK|24–30 Kasım|Duru Duş Jeli Moods|99,90
+TK|24–30 Kasım|Elit Sıvı Sabun|134
+TK|24–30 Kasım|Lav Demet Çay Bardağı 6'lı|89,90
+TK|28–30 Kasım|Dondurulmuş Dana Kıyma 400 g|220
+TK|28–30 Kasım|Dondurulmuş Somon Steak Dilim 500 g|279
+TK|28–30 Kasım|Sarı Çekirdeksiz Kuru Üzüm 250 g|119
+TK|28–30 Kasım|Natürel İç Badem 170 g|119,90
