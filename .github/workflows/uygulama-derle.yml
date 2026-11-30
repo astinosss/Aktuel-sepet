@@ -6,6 +6,9 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -59,3 +62,15 @@ jobs:
             app/build/outputs/apk/release/*.apk
             app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Telefona indirilecek sürümü yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p cikti
+          APK=$(ls app/build/outputs/apk/release/*.apk app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)
+          cp "$APK" cikti/aktuel-sepet.apk
+          ls app/build/outputs/bundle/release/*.aab >/dev/null 2>&1 && cp app/build/outputs/bundle/release/*.aab cikti/aktuel-sepet-play.aab || true
+          gh release delete son-surum --yes --cleanup-tag 2>/dev/null || true
+          gh release create son-surum cikti/* --title "Aktüel Sepet (derleme ${{ github.run_number }})" \
+            --notes "Telefona kurmak için aktuel-sepet.apk dosyasını indirin. Google Play için aktuel-sepet-play.aab (imza anahtarı eklendiyse)." --latest
